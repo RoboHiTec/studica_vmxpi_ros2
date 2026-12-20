@@ -1,5 +1,9 @@
 # Networking and Cyclone DDS
 
+For the wired Pi 4 at `192.168.2.22`, see its
+[Netplan and Cyclone DDS files](X_DRIVE_PI4_CONFIG.md#wired-network)
+and [PC firewall setup](X_DRIVE_PI4.md#4-check-the-classroom-pc).
+
 For new factory/classroom designs, see [offline network configuration](NETWORK_CONFIGURATION.md)
 for Ethernet, Wi-Fi and hotspot candidates. No live activation is implemented by that tool.
 

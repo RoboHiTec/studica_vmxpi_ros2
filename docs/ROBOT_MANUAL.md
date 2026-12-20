@@ -1,5 +1,9 @@
 # Robot Manual
 
+For the wired Pi 4 at `192.168.2.22`, use the
+[X-Drive installation guide](X_DRIVE_PI4.md) and its status-only checks.
+The service and launch commands below belong to other installations.
+
 For the standard classroom workflow and beginner commands, use the
 [Beginner ROS 2 manual](BEGINNER_MANUAL.md). This page records the current
 RGB-D classroom setup and the earlier domain-78 operating instructions.

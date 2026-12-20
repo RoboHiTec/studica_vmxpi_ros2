@@ -1,5 +1,10 @@
 # Classroom network: many robots and a simulation
 
+For the **wired Pi 4 at 192.168.2.22**, follow the
+[X-Drive 22 network setup](X_DRIVE_PI4.md#2-prepare-the-card-and-network).
+It uses domain 22 and a fixed classroom Ethernet address. Keep the other
+X-Drive on domain 21 and the Stack at `.173` on domain 78.
+
 Several Studica robots of any type and a simulated robot can share one classroom
 network using only standard ROS 2 settings. Each robot gets its **own
 `ROS_DOMAIN_ID`**, and every robot uses the **same plain topic names**
@@ -25,9 +30,9 @@ everywhere: a sticker on the robot, `ROS_DOMAIN_ID=N`, and a fixed Wi-Fi address
 ending in `.N` (reserve it on the classroom router). Everything is plain ROS 2;
 no other software is needed to drive or observe a robot.
 
-### Service cable (always available)
+### Service cable on robots configured for direct access
 
-Every Studica VMX has a fixed Ethernet address, **172.22.11.2**. Plug a laptop in
+Use this section only for a VMX provisioned at **172.22.11.2**. Plug a laptop in
 with a cable, give the laptop's Ethernet `172.22.11.1/24` if it does not get an
 address automatically, and connect:
 

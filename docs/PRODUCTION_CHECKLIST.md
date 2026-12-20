@@ -1,6 +1,6 @@
 # Remaining production checklist
 
-Updated through 2026-12-18. [ROS CI passed on `e4529e9`](https://github.com/MohammadRobot/studica_vmxpi_ros2/actions/runs/50292569248)
+Updated through 2026-12-20. [ROS CI passed on `e4529e9`](https://github.com/MohammadRobot/studica_vmxpi_ros2/actions/runs/50292569248)
 before the local physical X-drive changes. The [production handoff](PRODUCTION_HANDOFF.md) records the
 guarded physical spare-card staging, its exact artifact identities and
 the limits of the local and CI evidence. The staged review release remains
@@ -379,3 +379,35 @@ required on the robot. No OS upgrade or automatic fleet rollout is included.
 - [ ] Review exact native ARM64 driver/device access and commissioned sensor-only
   procedure; complete physical camera acceptance and trusted release signing.
   See [camera-only candidate evidence](CAMERA_ONLY_CANDIDATE_2026-12-10.md).
+
+### Pi 4 X-Drive classroom image — 2026-12-20
+
+- [x] Prepared a separate [Pi 4 installation](X_DRIVE_PI4.md) for one
+  uncommissioned X-Drive, VMX +Y forward, using the working tree over
+  d295e98. Kept both verification flags false and assigned no ROS domain.
+  No live robot or dashboard changes were made during packaging.
+- [x] The three-package Humble desktop build and 109 offline tests passed.
+  Checked the isolated and merged profile lookups. Verified the extracted
+  ARM64 runtime, 78 ELF files, controller, VMX plugin and startup guards.
+- [x] The raw SD image passed filesystem and readback checks. Isolated
+  raspi3b emulation reached login as xdrive-963bdc48 with the X-Drive
+  profile and UNCOMMISSIONED status. Image SHA-256 is
+  `5c26148a87b0915805fd9b76b84862f072059119973b1f98b4ccf06679ec4839`.
+- [ ] Development image only. Physical Pi 4 boot, device provisioning,
+  sensor and motor mapping, independent stop, loaded-wheel calibration,
+  timing acceptance and hardware qualification remain open.
+
+### Wired X-Drive 22 image and PC enrollment — 2026-12-20
+
+- [x] The [assigned image](X_DRIVE_PI4.md) supersedes the unassigned
+  parent above for the same Pi. [Configuration and hashes](X_DRIVE_PI4_CONFIG.md)
+  record the working tree over `d295e98`, domain 22, static `192.168.2.22/24`
+  and PC peer `192.168.2.10`. Both commissioning flags remain false.
+- [x] ARM64 Netplan render, filesystem and raw image readback passed.
+  Isolated QEMU boot reported `UNCOMMISSIONED`. Synthetic domain 22
+  discovery passed. PC enrollment preserved the .21 and .173 entries.
+  See `docs/validation/x-drive-22-2026-12-20/README.md` in RoboHiTec OS.
+- [ ] Confirm address allocation and PC UFW rule, physical Pi 4 boot,
+  first-login rotation, wired access, hardware mapping and the independent
+  stop. Record unit-specific timing, sensor, TF and wheel acceptance.
+  Live data, driving and navigation on .22 remain unqualified.

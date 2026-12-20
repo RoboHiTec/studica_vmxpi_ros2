@@ -1,5 +1,9 @@
 # Start the robot at power-on
 
+**X-Drive 22 is guarded.** On the [Pi 4 classroom image](X_DRIVE_PI4.md),
+leave the installer and hardware services inactive. The factory status
+service reports `UNCOMMISSIONED` until separate qualification.
+
 This is the simple setup for a classroom or development robot that runs the
 stack from a colcon workspace (`~/studica_ws`). Production robots use the
 signed release path in [OTA updates](OTA_UPDATES.md) instead.

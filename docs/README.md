@@ -10,6 +10,12 @@ Start with the [complete robot manual](ROBOT_MANUAL.md) for the current tested
 installation and all operating commands. Use [Native build](NATIVE_BUILD.md) for
 one-worker ARM64 compilation without Docker.
 
+## Raspberry Pi 4 X-Drive
+
+- [Install and check X-Drive 22](X_DRIVE_PI4.md) from SD card through PC observation.
+- [Compare the Pi configuration](X_DRIVE_PI4_CONFIG.md) with the release digests,
+  boot guard, network files, controller parameters, VMX mount and wiring.
+
 ## Learning and development
 
 | Guide | Use it when |

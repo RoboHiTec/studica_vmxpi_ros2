@@ -1,5 +1,9 @@
 # Factory image preparation and automatic startup
 
+For the prebuilt December 20 X-Drive 22 card, use the
+[Pi 4 installation guide](X_DRIVE_PI4.md). Its [release record](X_DRIVE_PI4_CONFIG.md)
+identifies the unsigned derivative, parent image and status-only guard.
+
 The offline assembler prepares a **development filesystem overlay** for Ubuntu
 22.04 ARM64 and ROS 2 Humble. The local QEMU build below puts that policy and
 the compiled runtime into a bootable guest disk. The Raspberry Pi release

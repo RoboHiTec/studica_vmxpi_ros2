@@ -3,6 +3,15 @@
 Start here: [Beginner ROS 2 manual](docs/BEGINNER_MANUAL.md) — standard commands for simulation, joystick, SLAM and navigation.
 Learn ROS 2 in simulation first. Lab 1 introduces terminal skills; `robot_4wd` simulation and `studica_stack_4wd` hardware share the ROS interfaces.
 
+## Raspberry Pi 4 X-Drive
+
+For the wired robot at **192.168.2.22**, follow the
+[Pi installation and first-boot guide](docs/X_DRIVE_PI4.md). It covers
+the SD image, VMX +Y forward mount, domain 22 and RoboHiTec OS enrollment.
+The [configuration reference](docs/X_DRIVE_PI4_CONFIG.md) records the
+boot, network, controller and sensor settings. This card boots in
+status-only mode pending hardware commissioning.
+
 ## Local engineering candidate — [production checklist](docs/PRODUCTION_CHECKLIST.md)
 
 The [December 9 production handoff](docs/PRODUCTION_HANDOFF.md) records the signed RT spare-card release, stationary launcher and passing CI at `76c7b85`.

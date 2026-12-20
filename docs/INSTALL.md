@@ -1,5 +1,9 @@
 # Installation
 
+**Installing the Pi 4 for X-Drive 22?** Follow the
+[wired Pi image guide](X_DRIVE_PI4.md). That card already includes
+Ubuntu, ROS 2 Humble, ARM64 libraries and the hardware profile.
+
 For the current robot installation, tested status and complete start/stop commands,
 use the [Robot manual](ROBOT_MANUAL.md). It distinguishes the native tested
 installation from older workspace and managed-production examples below.
