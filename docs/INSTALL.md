@@ -45,7 +45,7 @@ sudo apt install -y git
 ```bash
 export STUDICA_WS="$HOME/studica_ws"
 mkdir -p "$STUDICA_WS/src"
-git clone https://github.com/MohammadRobot/studica_vmxpi_ros2.git \
+git clone https://github.com/RoboHiTec/studica_vmxpi_ros2.git \
   "$STUDICA_WS/src/studica_vmxpi_ros2"
 cd "$STUDICA_WS/src/studica_vmxpi_ros2"
 ```

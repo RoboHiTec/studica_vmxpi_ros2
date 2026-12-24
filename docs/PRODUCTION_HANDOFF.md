@@ -1,6 +1,6 @@
 # Studica production handoff — 2026-12-09
 
-This record consolidates the engineering work through commit [`76c7b85`](https://github.com/MohammadRobot/studica_vmxpi_ros2/commit/76c7b85) and the authorized staging work on the Raspberry Pi spare card. The [production checklist](PRODUCTION_CHECKLIST.md) tracks the outstanding acceptance gates. The [production progress log](PRODUCTION_PROGRESS.md) preserves the earlier implementation history.
+This record consolidates the engineering work through commit [`76c7b85`](https://github.com/RoboHiTec/studica_vmxpi_ros2/commit/76c7b85) and the authorized staging work on the Raspberry Pi spare card. The [production checklist](PRODUCTION_CHECKLIST.md) tracks the outstanding acceptance gates. The [production progress log](PRODUCTION_PROGRESS.md) preserves the earlier implementation history.
 
 ## Current position
 
@@ -77,10 +77,10 @@ Keep private keys, passwords, raw image files, build artifacts and installation-
 
 | Commit | Results |
 |---|---|
-| [`88275cf`](https://github.com/MohammadRobot/studica_vmxpi_ros2/commit/88275cf) | Published the guarded commissioning, qualification, OTA, networking and status work. [Initial CI run](https://github.com/MohammadRobot/studica_vmxpi_ros2/actions/runs/48216207325) failed on Flake8/Pep257 and a headless developer-example test. Both builds otherwise completed. |
-| [`76c7b85`](https://github.com/MohammadRobot/studica_vmxpi_ros2/commit/76c7b85) | Corrected the reported lint findings and gave every developer-example test case a fresh DDS domain within the existing isolated network namespace. Both example implementations retained their command-publisher checks. Local testing used the CI lint plugin versions, Cyclone DDS and Fast DDS. |
+| [`88275cf`](https://github.com/RoboHiTec/studica_vmxpi_ros2/commit/88275cf) | Published the guarded commissioning, qualification, OTA, networking and status work. [Initial CI run](https://github.com/RoboHiTec/studica_vmxpi_ros2/actions/runs/48216207325) failed on Flake8/Pep257 and a headless developer-example test. Both builds otherwise completed. |
+| [`76c7b85`](https://github.com/RoboHiTec/studica_vmxpi_ros2/commit/76c7b85) | Corrected the reported lint findings and gave every developer-example test case a fresh DDS domain within the existing isolated network namespace. Both example implementations retained their command-publisher checks. Local testing used the CI lint plugin versions, Cyclone DDS and Fast DDS. |
 
-[Follow-up ROS CI run 48346257732](https://github.com/MohammadRobot/studica_vmxpi_ros2/actions/runs/48346257732) completed successfully. Both the normal build/test job and the headless Harmonic job reported 39 of 39 CTest checks passing within the Studica package. The concurrent simulation, SLAM and navigation acceptance step also passed both fixtures.
+[Follow-up ROS CI run 48346257732](https://github.com/RoboHiTec/studica_vmxpi_ros2/actions/runs/48346257732) completed successfully. Both the normal build/test job and the headless Harmonic job reported 39 of 39 CTest checks passing within the Studica package. The concurrent simulation, SLAM and navigation acceptance step also passed both fixtures.
 
 ## Next acceptance gate
 

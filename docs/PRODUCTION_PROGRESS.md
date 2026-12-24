@@ -609,7 +609,7 @@ execution remain pending the independently reviewed isolation evidence.
 The implementation was published in `88275cf`. CI-only lint and
 developer-example DDS isolation failures were corrected in `76c7b85`.
 Both ROS CI jobs and concurrent simulation/SLAM/navigation acceptance
-passed in [GitHub run 48346257732](https://github.com/MohammadRobot/studica_vmxpi_ros2/actions/runs/48346257732).
+passed in [GitHub run 48346257732](https://github.com/RoboHiTec/studica_vmxpi_ros2/actions/runs/48346257732).
 
 The [production handoff](PRODUCTION_HANDOFF.md) consolidates the current
 source revision, exact staged artifact, physical observations, signature

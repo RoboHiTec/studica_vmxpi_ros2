@@ -1,6 +1,6 @@
 # Remaining production checklist
 
-Updated through 2026-12-20. [ROS CI passed on `e4529e9`](https://github.com/MohammadRobot/studica_vmxpi_ros2/actions/runs/50292569248)
+Updated through 2026-12-20. [ROS CI passed on `e4529e9`](https://github.com/RoboHiTec/studica_vmxpi_ros2/actions/runs/50292569248)
 before the local physical X-drive changes. The [production handoff](PRODUCTION_HANDOFF.md) records the
 guarded physical spare-card staging, its exact artifact identities and
 the limits of the local and CI evidence. The staged review release remains
@@ -301,14 +301,14 @@ See [offline preparation](OFFLINE_INSTALLATION.md) for commands and limits.
 - [ ] Qualify signing-key custody, public-key provisioning, release publication and
   exact-artifact promotion. Existing signer/verifier code is not release approval.
 - [x] Dual Gazebo/SLAM/navigation CI job passed on published commit `f0a3704`
-  ([GitHub run](https://github.com/MohammadRobot/studica_vmxpi_ros2/actions/runs/46877180016));
+  ([GitHub run](https://github.com/RoboHiTec/studica_vmxpi_ros2/actions/runs/46877180016));
   both uploaded fixture reports passed, with zero command crossover and both
   separate navigation goals successful.
 - [x] Resolve ROS CI failures from `88275cf` in published commit `76c7b85`.
   Verify the full Flake8/Pep257 checks and isolate the developer example cases
   into separate DDS domains. Both GitHub jobs and concurrent simulation,
   SLAM and navigation acceptance passed in
-  [run 48346257732](https://github.com/MohammadRobot/studica_vmxpi_ros2/actions/runs/48346257732).
+  [run 48346257732](https://github.com/RoboHiTec/studica_vmxpi_ros2/actions/runs/48346257732).
 - [x] Package the `a1bd50f` RGB-D and odometry fixes as ARM64 development
   review `0.1.0-dev-review.a1bd50f692c1` using verified, unchanged `f8c4d1b`
   binaries. Verify the signed archive and recover the previous release after

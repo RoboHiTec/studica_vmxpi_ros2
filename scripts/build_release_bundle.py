@@ -468,7 +468,7 @@ def build_spdx_sbom(
             "name": PRODUCT,
             "versionInfo": release_version,
             "downloadLocation": (
-                "git+https://github.com/MohammadRobot/studica_vmxpi_ros2.git@"
+                "git+https://github.com/RoboHiTec/studica_vmxpi_ros2.git@"
                 f"{commit}"
             ),
             "filesAnalyzed": False,
@@ -562,7 +562,7 @@ def build_spdx_sbom(
         "SPDXID": "SPDXRef-DOCUMENT",
         "name": f"{PRODUCT}-{release_version}",
         "documentNamespace": (
-            "https://github.com/MohammadRobot/studica_vmxpi_ros2/spdx/"
+            "https://github.com/RoboHiTec/studica_vmxpi_ros2/spdx/"
             f"{release_version}/{commit}"
         ),
         "creationInfo": {
@@ -826,7 +826,7 @@ def build_release_bundle(
             "source": {
                 "commit": commit,
                 "source_date_epoch": epoch,
-                "repository": "https://github.com/MohammadRobot/studica_vmxpi_ros2.git",
+                "repository": "https://github.com/RoboHiTec/studica_vmxpi_ros2.git",
             },
             "platform": profile["platform"],
             "hardware_profile": "studica_stack_4wd",

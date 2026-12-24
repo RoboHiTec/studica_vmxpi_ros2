@@ -5,12 +5,8 @@ Learn ROS 2 in simulation first. Lab 1 introduces terminal skills; `robot_4wd` s
 
 ## Raspberry Pi 4 X-Drive
 
-For the wired robot at **192.168.2.22**, follow the
-[Pi installation and first-boot guide](docs/X_DRIVE_PI4.md). It covers
-the SD image, VMX +Y forward mount, domain 22 and RoboHiTec OS enrollment.
-The [configuration reference](docs/X_DRIVE_PI4_CONFIG.md) records the
-boot, network, controller and sensor settings. This card boots in
-status-only mode pending hardware commissioning.
+For the wired robot at **192.168.2.22**, follow the [Pi installation and first-boot guide](docs/X_DRIVE_PI4.md). It covers the SD image, VMX +Y forward mount, domain 22 and RoboHiTec OS enrollment.
+The [configuration reference](docs/X_DRIVE_PI4_CONFIG.md) records the boot, network, controller and sensor settings. This card boots in status-only mode pending hardware commissioning.
 
 ## Local engineering candidate — [production checklist](docs/PRODUCTION_CHECKLIST.md)
 
@@ -30,11 +26,8 @@ Use the [complete operator manual](docs/ROBOT_MANUAL.md) for copy/paste commands
 - PC builds and [direct native VMXPi builds without Docker](docs/NATIVE_BUILD.md);
 - troubleshooting, recordings and test handoff.
 
-As of 2026-09-30, native hardware, lifted-wheel control, remote keyboard control
-and live PC RViz sensor reception have been tested. Physical SLAM/Nav2 have been exercised in supervised tests;
-full production qualification remains incomplete. That recorded installation used a
-native base plus a tested monitor overlay; the manual identifies both paths.
-Use the pinned dependencies; an older workspace may not match that build.
+As of 2026-09-30, native hardware, lifted-wheel control, remote keyboard control and live PC RViz sensor reception have been tested. Physical SLAM/Nav2 have been exercised in supervised tests;
+full production qualification remains incomplete. That recorded installation used a native base plus a tested monitor overlay; the manual identifies both paths. Use the pinned dependencies; an older workspace may not match that build.
 
 ## One PC terminal for the historical classroom installation
 
@@ -53,8 +46,7 @@ These mutually exclusive PC modes open RViz with joystick, SLAM, or Nav2.
 The recorded classroom installation ran one common runtime at power-on; no SSH mode switching was needed. Local Reset/Start remained required.
 See [setup, stop procedure and power-on limitation](docs/ROBOT_MANUAL.md#2-power-on-the-robot).
 That classroom native runtime started at power-on with motion disabled.
-The guarded RT spare currently awaits the separately reviewed qualification
-procedure described in the production handoff.
+The guarded RT spare currently awaits the separately reviewed qualification procedure described in the production handoff.
 
 ## What you will learn
 
@@ -98,7 +90,7 @@ If `git --version` fails, [install Git first](docs/INSTALL.md#1-put-the-reposito
 ```bash
 export STUDICA_WS="$HOME/studica_ws"
 mkdir -p "$STUDICA_WS/src"
-git clone https://github.com/MohammadRobot/studica_vmxpi_ros2.git \
+git clone https://github.com/RoboHiTec/studica_vmxpi_ros2.git \
   "$STUDICA_WS/src/studica_vmxpi_ros2"
 cd "$STUDICA_WS/src/studica_vmxpi_ros2"
 # Optional host preflight: ./scripts/setup_ubuntu.sh --mode simulation --check-only
