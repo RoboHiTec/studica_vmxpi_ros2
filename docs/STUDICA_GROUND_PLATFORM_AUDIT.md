@@ -83,7 +83,7 @@ backend, description and qualification exist. Aerial systems are excluded.
 ## Software evidence
 
 - Published Studica CI passed for `f0a3704` including dual simulation, map/TF
-  and navigation isolation; see [run](https://github.com/MohammadRobot/studica_vmxpi_ros2/actions/runs/46877180016).
+  and navigation isolation; see [run](https://github.com/RoboHiTec/studica_vmxpi_ros2/actions/runs/46877180016).
 - Focused local Python regression suite: 134 passed. Tests covered configuration,
   offline installation, minimal runtime, deployment, pairing, signed updates,
   recovery, web guards and companion/session contracts. Executed in a

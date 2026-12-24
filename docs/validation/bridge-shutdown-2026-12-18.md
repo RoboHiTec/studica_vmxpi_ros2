@@ -1,6 +1,6 @@
 # Humble simulation bridge shutdown, 18 December 2026
 
-The [Harmonic job on `73dc805`](https://github.com/MohammadRobot/studica_vmxpi_ros2/actions/runs/50256253886/job/155003436681)
+The [Harmonic job on `73dc805`](https://github.com/RoboHiTec/studica_vmxpi_ros2/actions/runs/50256253886/job/155003436681)
 passed all six X-drive motions. During shutdown, the clock and scan
 `parameter_bridge` reported `corrupted double-linked list` and exited with
 SIGABRT. The launch parent returned zero. Keep checking child processes.
