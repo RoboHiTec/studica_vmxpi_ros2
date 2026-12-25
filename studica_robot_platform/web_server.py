@@ -106,7 +106,10 @@ class RosBridge(Node):
         from studica_vmxpi_ros2.srv import SaveMap, SetDeveloperMode, SetMode, SetSensor
         from studica_robot_monitor.msg import MotorTelemetryArray
 
+        from .sensor_observer import BatteryObserver
+
         super().__init__("studica_web_bridge")
+        self._battery = BatteryObserver(self)
         self._lock = threading.Lock()
         self._status: Optional[Dict[str, Any]] = None
         self._status_received_at = 0.0
@@ -116,7 +119,6 @@ class RosBridge(Node):
             "items": [],
             "compute": {},
             "motors": [],
-            "battery_voltage": None,
             "safety_inputs": {},
         }
         self.create_subscription(
@@ -160,6 +162,7 @@ class RosBridge(Node):
                 return None
             result = copy.deepcopy(self._status)
             result["diagnostics"] = copy.deepcopy(self._diagnostics)
+            result["diagnostics"].update(self._battery.snapshot())
             return result
 
     @staticmethod

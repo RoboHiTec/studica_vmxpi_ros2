@@ -9,10 +9,10 @@
   "required_active_units": [
     "NetworkManager.service",
     "bluetooth.service",
+    "chrony.service",
     "hciuart.service",
     "ssh.service",
     "systemd-resolved.service",
-    "systemd-timesyncd.service",
     "ufw.service",
     "wpa_supplicant.service"
   ],
@@ -37,6 +37,7 @@
     "rtkit-daemon.service",
     "snapd.service",
     "snapd.socket",
+    "systemd-timesyncd.service",
     "udisks2.service",
     "unattended-upgrades.service",
     "update-notifier-download.timer",

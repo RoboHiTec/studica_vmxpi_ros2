@@ -17,6 +17,8 @@ import yaml
 GIT_SHA_RE = re.compile(r"[0-9a-f]{40}")
 REQUIRED_APT_PACKAGES = {
     "bluez",
+    "chrony",
+    "ros-humble-diagnostic-updater",
     "network-manager",
     "python3-gi",
     "openssh-server",

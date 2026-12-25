@@ -57,3 +57,11 @@ def test_failed_shutdown_or_error_is_not_reported_as_success():
     error_body = _body('VmxSystemHardware::on_error(')
     assert 'CallbackReturn::FAILURE' in error_body
     assert 'fault_latched_ = true' in error_body
+
+
+def test_battery_is_outside_control_loop_and_waits_for_stop():
+    for signature in ('VmxSystemHardware::read(', 'VmxSystemHardware::write('):
+        body = _body(signature)
+        assert 'battery_monitor_' not in body and 'GetSystemVoltage' not in body
+    stop = _body('bool VmxSystemHardware::establish_safe_stop(')
+    assert stop.index('TryEnable(false)') < stop.index('battery_monitor_.reset()')

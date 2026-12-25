@@ -170,3 +170,12 @@ def test_velocity_pid_requires_valid_titan_encoder_cpr(tmp_path, value):
     profile = deepcopy(load_profile())
     profile["hardware"]["titan_encoder_cpr"] = value
     assert any("titan_encoder_cpr" in error for error in validate(profile, tmp_path))
+
+
+@pytest.mark.parametrize("profile_name", ["voltage_only", "studica_nimh_10s", "disabled"])
+def test_battery_profiles_are_explicit(tmp_path, profile_name):
+    profile = load_profile()
+    profile["hardware"]["battery_profile"] = profile_name
+    assert not validate(profile, tmp_path)
+    profile["hardware"]["battery_profile"] = "12V"
+    assert any("battery_profile" in error for error in validate(profile, tmp_path))

@@ -1,6 +1,7 @@
 """Read-only standard ROS sensor subscriptions; no robot command interfaces."""
 
 from collections import deque
+import math
 import os
 from pathlib import Path
 import shutil
@@ -9,9 +10,46 @@ import time
 
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
-from sensor_msgs.msg import Image, LaserScan
+from sensor_msgs.msg import BatteryState, Image, LaserScan
 
 from . import API_VERSION
+
+
+class BatteryObserver:
+    """One bounded, read-only battery sample, independent of motor readiness."""
+
+    def __init__(self, node):
+        self._lock = threading.Lock()
+        self._latest = None
+        self._publishers = lambda: node.count_publishers("/battery_state")
+        node.create_subscription(
+            BatteryState, "/battery_state", self._receive, qos_profile_sensor_data
+        )
+
+    def _receive(self, msg):
+        with self._lock:
+            self._latest = None
+            if (not msg.present or not math.isfinite(msg.voltage) or msg.voltage <= 0
+                    or self._publishers() != 1):
+                return
+            percentage = round(msg.percentage * 100, 3) if 0 <= msg.percentage <= 1 else None
+            estimated = (msg.location == "VMXPi supply" and percentage is not None and
+                         msg.power_supply_technology == BatteryState.POWER_SUPPLY_TECHNOLOGY_NIMH)
+            self._latest = (time.monotonic(), {
+                "battery_voltage": round(msg.voltage, 4),
+                "battery_percentage": percentage,
+                "battery_estimated": estimated,
+                "battery_low": percentage is not None and percentage <= 20,
+                "battery_critical": estimated and msg.voltage <= 10,
+            })
+
+    def snapshot(self):
+        with self._lock:
+            if (self._latest and time.monotonic() - self._latest[0] < 2
+                    and self._publishers() == 1):
+                return dict(self._latest[1])
+            self._latest = None
+            return {"battery_voltage": None, "battery_percentage": None}
 
 
 class SensorObserver(Node):
@@ -21,6 +59,7 @@ class SensorObserver(Node):
         super().__init__("studica_sensor_observer", enable_rosout=False,
                          start_parameter_services=False)
         self._lock = threading.Lock()
+        self._battery = BatteryObserver(self)
         self._frames = {name: deque(maxlen=60) for name in ("lidar", "camera")}
         self._details = {"lidar": {}, "camera": {}}
         self.create_subscription(LaserScan, "/scan", self._scan, qos_profile_sensor_data)
@@ -74,7 +113,7 @@ class SensorObserver(Node):
             "sensors": sensors,
             "diagnostics": {
                 "summary": "Sensor observation only; not a safety monitor",
-                "safety_inputs": {}, "motors": [], "battery_voltage": None,
+                "safety_inputs": {}, "motors": [], **self._battery.snapshot(),
                 "compute": {
                     "cpu_load_1m_percent": 100 * os.getloadavg()[0] / (os.cpu_count() or 1),
                     "memory_used_percent": 100 * (1 - memory["MemAvailable"] / memory["MemTotal"]),

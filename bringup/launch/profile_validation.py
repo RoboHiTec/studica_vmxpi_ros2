@@ -293,6 +293,11 @@ def validate_profile_files(
                 f"{profile_name}: {profile_path} xacro key '{key}' must be numeric"
             )
 
+    if hw_cfg.get("battery_profile", "voltage_only") not in (
+        "voltage_only", "studica_nimh_10s", "disabled"
+    ):
+        errors.append(f"{profile_name}: {profile_path} invalid hardware.battery_profile")
+
     for key in REQUIRED_HW_KEYS:
         if key not in hw_cfg:
             errors.append(f"{profile_name}: {profile_path} missing hardware key '{key}'")

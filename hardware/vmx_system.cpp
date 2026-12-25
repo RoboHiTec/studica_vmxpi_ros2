@@ -124,6 +124,14 @@ hardware_interface::CallbackReturn VmxSystemHardware::on_init(
     return true;
   };
 
+  std::string battery_name = "voltage_only";
+  if (!get_string_param("battery_profile", battery_name, false) ||
+    !battery::parse_profile(battery_name, battery_profile_))
+  {
+    RCLCPP_ERROR(get_logger(), "Invalid battery_profile");
+    return hardware_interface::CallbackReturn::ERROR;
+  }
+
   int can_id = 0;
   int motor_freq = 0;
   int ticks_per_rotation = 0;
@@ -1186,6 +1194,18 @@ hardware_interface::CallbackReturn VmxSystemHardware::on_activate(
     control_mode_name_.c_str(), static_cast<unsigned>(pid_type_),
     static_cast<unsigned>(pid_sensitivity_), static_cast<unsigned>(titan_encoder_cpr_));
 
+  // No ROS publication or power IO in the controller read/write path.
+  if (battery_profile_ != battery::Profile::Disabled) {
+    try {
+      battery_monitor_ = std::make_unique<battery::Monitor>(
+        battery_profile_, [board = vmx_](float & volts) {
+          VMXErrorCode error{};
+          return board->power.GetSystemVoltage(volts, &error);
+        });
+    } catch (const std::exception & error) {
+      RCLCPP_WARN(get_logger(), "Battery monitoring unavailable: %s", error.what());
+    }
+  }
   return hardware_interface::CallbackReturn::SUCCESS;
 }
 
@@ -1227,6 +1247,8 @@ bool VmxSystemHardware::establish_safe_stop(const char * context) noexcept
   } catch (...) {
     safe = false;
   }
+  // Always attempt the existing stop and disable first, even on error.
+  battery_monitor_.reset();
   safe_stop_confirmed_ = safe;
   return safe;
 }

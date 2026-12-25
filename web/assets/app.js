@@ -45,7 +45,16 @@ function renderStatus(value) {
   const unhealthy = motors.filter((motor) => motor.level > 0).length;
   $("#motor-state").textContent = motors.length ? `${motors.length - unhealthy}/${motors.length} healthy` : "Waiting";
   $("#motor-detail").textContent = diagnostic.summary || "—";
-  $("#battery-state").textContent = diagnostic.battery_voltage == null ? "Not reported" : `${diagnostic.battery_voltage.toFixed(2)} V`;
+  const battery = $("#battery-state");
+  const warning = diagnostic.battery_critical ? "Critical voltage" : diagnostic.battery_low ? "Low battery" : "";
+  const level = diagnostic.battery_percentage;
+  const volts = diagnostic.battery_voltage;
+  const text = volts == null ? "Not reported" : [
+    volts.toFixed(1).padStart(4, "0") + "V",
+    level == null ? "" : Math.round(level).toString().padStart(2, "0") + "%",
+  ].filter(Boolean).join(" - ");
+  battery.textContent = warning ? text + " · " + warning : text;
+  battery.title = diagnostic.battery_estimated ? "Estimated charge from voltage" : "";
   $$(".companion-required").forEach((button) => { button.disabled = !value.companion_connected; });
   $("#drive-panel").hidden = value.mode !== "MANUAL_WEB";
   $("#navigation-panel").hidden = value.mode !== "NAVIGATION";
@@ -66,7 +75,7 @@ function renderStatus(value) {
 
 async function refreshStatus() {
   try { renderStatus(await api("/api/v1/status")); }
-  catch (error) { $("#connection").textContent = "Robot unavailable"; $("#connection").className = "pill offline"; log(error.message); }
+  catch (error) { $("#battery-state").textContent = "Not reported"; $("#connection").textContent = "Robot unavailable"; $("#connection").className = "pill offline"; log(error.message); }
 }
 
 async function refreshMaps() {

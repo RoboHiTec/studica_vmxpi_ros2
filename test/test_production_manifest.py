@@ -31,6 +31,9 @@ class ProductionManifestTest(unittest.TestCase):
     def test_enabled_runtime_is_headless_and_keeps_bluetooth(self):
         packages = set(VALIDATOR.enabled_apt_packages(self.manifest))
         self.assertIn("ros-humble-ros-base", packages)
+        self.assertIn("chrony", packages)
+        self.assertNotIn("systemd-timesyncd", packages)
+        self.assertIn("ros-humble-diagnostic-updater", packages)
         self.assertIn("ros-humble-joy", packages)
         self.assertIn("ros-humble-teleop-twist-joy", packages)
         self.assertNotIn("ros-humble-desktop", packages)

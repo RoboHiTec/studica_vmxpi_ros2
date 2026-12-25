@@ -20,6 +20,7 @@ set(THIS_PACKAGE_INCLUDE_DEPENDS
   pluginlib
   rclcpp
   rclcpp_lifecycle
+  sensor_msgs
 )
 
 # Find VMXPi library and headers (CONDITIONAL)
@@ -142,7 +143,6 @@ find_package(realtime_tools REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(nav_msgs REQUIRED)
 find_package(rcl_interfaces REQUIRED)
-find_package(sensor_msgs REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(std_srvs REQUIRED)
 find_package(tf2_msgs REQUIRED)
@@ -176,6 +176,7 @@ if(VMXPI_FOUND)
   target_sources(studica_vmxpi_ros2_hardware
     PRIVATE
     hardware/vmx_system.cpp
+    hardware/battery_monitor.cpp
   )
 
   target_include_directories(studica_vmxpi_ros2_hardware PRIVATE
@@ -424,6 +425,19 @@ install(TARGETS studica_vmxpi_ros2_hardware
 if(BUILD_TESTING)
   option(STUDICA_STRICT_LINT "Enable full strict lint checks" OFF)
   find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(test_battery test/test_battery.cpp hardware/battery_monitor.cpp)
+  target_compile_features(test_battery PUBLIC cxx_std_17)
+  target_include_directories(test_battery PRIVATE hardware/include)
+  ament_target_dependencies(test_battery rclcpp sensor_msgs)
+
+  option(STUDICA_BATTERY_FIXTURE "Build uninstalled isolated battery fixture" OFF)
+  if(STUDICA_BATTERY_FIXTURE)
+    add_executable(battery_source test/fixtures/battery_source.cpp hardware/battery_monitor.cpp)
+    target_compile_features(battery_source PRIVATE cxx_std_17)
+    target_include_directories(battery_source PRIVATE hardware/include)
+    ament_target_dependencies(battery_source rclcpp sensor_msgs)
+  endif()
+
   ament_add_gtest(test_imu_conventions test/test_imu_conventions.cpp)
   target_include_directories(test_imu_conventions PRIVATE hardware/include)
   target_compile_features(test_imu_conventions PUBLIC cxx_std_17)
