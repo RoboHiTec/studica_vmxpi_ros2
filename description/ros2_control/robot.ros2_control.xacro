@@ -31,6 +31,7 @@
         </xacro:if>
         <hardware>
           <plugin>studica_vmxpi_ros2/VmxSystemHardware</plugin>
+          <param name="battery_profile">${hardware_cfg.get('battery_profile', 'voltage_only')}</param>
           <param name="can_id">${hardware_cfg['can_id']}</param>
           <param name="motor_freq">${hardware_cfg['motor_freq']}</param>
           <param name="ticks_per_rotation">${hardware_cfg['ticks_per_rotation']}</param>

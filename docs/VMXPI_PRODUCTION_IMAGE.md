@@ -88,7 +88,7 @@ networking, Bluetooth joystick support, time, logs, and the robot runtime.
 | OS core | systemd, journald, udev, logind, OOM handling | Keep boot and fault evidence |
 | Local recovery | one text console/getty | No graphical desktop |
 | Network | NetworkManager, `wpa_supplicant`, resolved | Ethernet, infrastructure Wi-Fi, and fallback hotspot |
-| Time | `systemd-timesyncd` | Robot must still boot and operate without internet time |
+| Time | Ubuntu `chrony` (see [clock commissioning](CLOCK_SYNC.md)) | Robot must still boot and operate without internet time |
 | Host firewall | UFW/nftables policy | Default-deny inbound; explicit product endpoints only |
 | Remote support | OpenSSH server | Unique keys, keys-only login, no root login |
 | Bluetooth | BlueZ and `hciuart` | Required for the Bluetooth joystick; audio is not required |

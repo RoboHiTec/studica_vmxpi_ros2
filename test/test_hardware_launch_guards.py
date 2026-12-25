@@ -94,7 +94,8 @@ def test_x_drive_requires_both_commissioning_checks(tmp_path, monkeypatch, field
                            mappings={'profile_file': str(path), 'use_hardware': 'true'})
 
 
-def test_offline_x_drive_urdf_preserves_physical_encoder_parameters(tmp_path, monkeypatch):
+@pytest.mark.parametrize("pack", [None, "studica_nimh_10s", "disabled"])
+def test_offline_x_drive_urdf_preserves_physical_encoder_parameters(tmp_path, monkeypatch, pack):
     import xml.etree.ElementTree as ET
 
     import xacro
@@ -105,6 +106,8 @@ def test_offline_x_drive_urdf_preserves_physical_encoder_parameters(tmp_path, mo
     profile = root / 'bringup/config/profiles/studica_x_drive_hw/robot_profile.yaml'
     candidate = yaml.safe_load(profile.read_text())
     candidate['hardware'].update(wheel_radius_calibrated=True, independent_stop_verified=True)
+    if pack:
+        candidate['hardware']['battery_profile'] = pack
     fixture = tmp_path / 'fixture.yaml'
     fixture.write_text(yaml.safe_dump(candidate))
     monkeypatch.setattr('ament_index_python.packages.get_package_share_directory', lambda _: str(root))
@@ -113,6 +116,7 @@ def test_offline_x_drive_urdf_preserves_physical_encoder_parameters(tmp_path, mo
     control = ET.fromstring(xml.toxml()).find('ros2_control')
     assert control.findtext('hardware/plugin') == 'studica_vmxpi_ros2/VmxSystemHardware'
     params = {p.get('name'): p.text for p in control.findall('hardware/param')}
+    assert params['battery_profile'] == (pack or 'voltage_only')
     assert params['control_mode'] == 'velocity_pid'
     assert params['titan_encoder_cpr'] == params['ticks_per_rotation'] == '1464'
     assert float(params['wheel_radius']) == 0.05

@@ -35,6 +35,7 @@
 #include "rclcpp_lifecycle/state.hpp"
 
 #include "studica_vmxpi_ros2/local_enable_gate.hpp"
+#include "studica_vmxpi_ros2/battery_monitor.hpp"
 
 #include "dio.h"
 #include "imu.h"
@@ -109,6 +110,8 @@ private:
   rclcpp::Clock::SharedPtr clock_;
 
   std::shared_ptr<VMXPi> vmx_;
+  battery::Profile battery_profile_{battery::Profile::VoltageOnly};
+  std::unique_ptr<battery::Monitor> battery_monitor_;
   std::unique_ptr<studica_driver::Titan> titan_driver_;
   std::unique_ptr<studica_driver::Imu> imu_driver_;
   std::unique_ptr<studica_driver::DIO> estop_ok_input_;

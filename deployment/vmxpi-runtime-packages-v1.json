@@ -26,6 +26,7 @@
     "operating_system": [
       "bluez",
       "ca-certificates",
+      "chrony",
       "dbus",
       "iproute2",
       "network-manager",
@@ -37,7 +38,6 @@
       "python3-gi",
       "python3-numpy",
       "python3-yaml",
-      "systemd-timesyncd",
       "ufw",
       "wpasupplicant"
     ],
@@ -47,6 +47,7 @@
       "ros-humble-controller-manager",
       "ros-humble-diagnostic-aggregator",
       "ros-humble-diagnostic-msgs",
+      "ros-humble-diagnostic-updater",
       "ros-humble-diff-drive-controller",
       "ros-humble-forward-command-controller",
       "ros-humble-imu-sensor-broadcaster",

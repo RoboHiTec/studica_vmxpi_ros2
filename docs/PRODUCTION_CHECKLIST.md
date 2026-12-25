@@ -13,6 +13,19 @@ Follow the [ROS 2 Humble engineering baseline](ROS2_DEVELOPER_GUIDE.md#ros-2-hum
 
 See [Ground robot platform roadmap](STUDICA_GROUND_PLATFORM_PLAN.md) for the expanded catalog, factory startup and networking plan. Detailed model geometry and TF are deferred until per-model work.
 
+## Clock and battery follow-up (local candidate)
+
+- [x] [Clock commissioning](CLOCK_SYNC.md). X-Drive 21 switched to the Ubuntu chrony package. The controller retained its PID. PC receiver tests still saw occasional sub-millisecond future samples. Keep the nonnegative age requirement.
+- [x] Isolated Humble 1 Hz BatteryState publisher check and native diagnostic updater tests. Display precision is independent of low-voltage checks.
+- [ ] Verify a common LAN time source across sustained network fluctuations. Rebuild and commission the new 1 Hz publisher separately on ARM64. The installed robot package still publishes at its previous rate.
+
+## Phase 2 battery telemetry candidate
+
+- [x] [VMXPi battery telemetry](VMX_BATTERY.md) over platform `efac94d` with local Phase 1 driver headers based on `c74b1fa`. Desktop checks used a synthetic reader, Humble loopback and a separate compile of the hardware translation unit. No deployed artifact changed.
+- [x] [Phase 3](VMX_BATTERY_PHASE3.md) confirmed the operator-reported X-Drive 21 pack type and tested the ARM64 cross-build under emulation with 40 matching external dependencies. The installed system had no battery publisher during observation.
+- [x] 2026-12-25, X-Drive 21 only. Installed the native ARM64 Humble package built from the robot-matched source with the battery delta over `efac94d`. Preserved the installed driver. Stationary verification with E-stop latched observed one BatteryState publisher, 31 readings at median 12.341 V and an estimated 78.6% with the operator-confirmed ten-cell NiMH profile. Plugin SHA-256 `5fbe111b3ccb99571fe1328468998f1dafb8a8721f32d44450cfcb6075019cc3`. Backup and rollback retained. No motion or physical drive qualification.
+- [ ] Independently compare supply voltage, measure HAL concurrency and lifecycle timing, review the PC receiving allowlist, and investigate the ROS adapter shutdown exception. Full production qualification remains open.
+
 ## Completed software evidence
 
 ### Converted classroom-01 X-drive, 2026-12-18
