@@ -68,6 +68,7 @@
     chassis_mesh="${geometry_cfg.get('chassis_mesh', '')}"
     chassis_mesh_scale="${chassis_mesh_scale}"
     chassis_mesh_offset_z="${geometry_cfg.get('chassis_mesh_offset_z', 0.0)}"
+    chassis_mesh_yaw="${geometry_cfg.get('chassis_mesh_yaw', 0)}"
     wheel_mass="${geometry_cfg['wheel_mass']}"
     wheel_len="${geometry_cfg['wheel_len']}"
     wheel_radius="${wheel_radius}"

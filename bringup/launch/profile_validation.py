@@ -361,8 +361,9 @@ def validate_profile_files(
                 f"{profile_name}: {profile_path} xacro key '{key}' must be > 0"
             )
 
-    if not _is_number(xacro_cfg.get("chassis_mesh_offset_z", 0.0)):
-        errors.append(f"{profile_name}: xacro.chassis_mesh_offset_z must be finite and numeric")
+    for key in ("chassis_mesh_offset_z", "chassis_mesh_yaw"):
+        if not _is_number(xacro_cfg.get(key, 0.0)):
+            errors.append(f"{profile_name}: xacro.{key} must be finite and numeric")
 
     if "chassis_mesh_scale" in xacro_cfg:
         mesh_scale = xacro_cfg["chassis_mesh_scale"]
