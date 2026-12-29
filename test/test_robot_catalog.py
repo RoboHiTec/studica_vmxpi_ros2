@@ -28,7 +28,9 @@ def test_catalog_lists_complete_reference_profiles_and_pending_vendor_models():
     candidates = {m['profile_id'] for m in report['models']
                   if m['configuration_status'] == 'offline_candidate'}
     assert candidates == {'robot_4wd', 'studica_stack_4wd', 'worldskills_amr_2wd',
-                          'worldskills_amr_mecanum', 'worldskills_amr_omni'}
+                          'worldskills_amr_mecanum', 'worldskills_amr_omni',
+                          'worldskills_amr_4wd', 'studica_x_drive', 'studica_x_drive_hw'}
+    assert candidates == {p.parent.name for p in PROFILES.glob('*/robot_profile.yaml')}
     assert {m['product_code'] for m in report['models'] if m['product_code']} == {
         '70225', '70222', '70223', '70225B', '70405'}
     assert len([m for m in report['models'] if m['model_id'].startswith('shanghai_')]) == 4
@@ -40,6 +42,8 @@ def test_catalog_lists_complete_reference_profiles_and_pending_vendor_models():
     ('stack_4wd', 'studica_stack_4wd'),
     ('class_2wd', 'worldskills_amr_2wd'),
     ('class_4wd', 'robot_4wd'),
+    ('worldskills_amr_4wd', 'worldskills_amr_4wd'),
+    ('studica_x_drive_hw', 'studica_x_drive_hw'),
     ('class_mecanum', 'worldskills_amr_mecanum'),
     ('class_omni', 'worldskills_amr_omni'),
 ])
@@ -57,7 +61,19 @@ def test_select_binds_model_and_configuration_without_activation(model, profile)
     assert select(catalog, model, device, calibration, PROFILES, VALIDATOR)[2] == selection
 
 
-@pytest.mark.parametrize('name', ['studica_70222', 'studica_70405', 'shanghai_x_drive', 'unknown'])
+def test_x_drive_environment_is_exclusive():
+    catalog = load_catalog(CATALOG)
+    for profile, environment in [('studica_x_drive', 'simulation'), ('studica_x_drive_hw', 'hardware')]:
+        device, calibration = inputs(profile)
+        device['environment'] = environment
+        _, config, selection = select(catalog, profile, device, calibration, PROFILES, VALIDATOR)
+        assert config['profile_id'] == profile and selection['motion_authorized'] is False
+        device['environment'] = 'simulation' if environment == 'hardware' else 'hardware'
+        with pytest.raises(ValueError):
+            select(catalog, profile, device, calibration, PROFILES, VALIDATOR)
+
+
+@pytest.mark.parametrize('name', ['studica_70222', 'studica_70223', 'studica_70405', 'shanghai_x_drive', 'unknown'])
 def test_pending_or_unknown_models_cannot_export(name):
     with pytest.raises(ValueError):
         select(load_catalog(CATALOG), name, *inputs('studica_stack_4wd'), PROFILES, VALIDATOR)

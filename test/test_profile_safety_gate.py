@@ -179,3 +179,10 @@ def test_battery_profiles_are_explicit(tmp_path, profile_name):
     assert not validate(profile, tmp_path)
     profile["hardware"]["battery_profile"] = "12V"
     assert any("battery_profile" in error for error in validate(profile, tmp_path))
+
+
+@pytest.mark.parametrize('bad', [float('nan'), float('inf'), True, '90deg'])
+def test_visual_yaw_requires_a_finite_number(tmp_path, bad):
+    candidate = load_profile()
+    candidate['xacro']['chassis_mesh_yaw'] = bad
+    assert any('chassis_mesh_yaw' in message for message in validate(candidate, tmp_path))

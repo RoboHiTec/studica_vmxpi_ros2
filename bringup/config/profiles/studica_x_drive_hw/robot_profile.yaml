@@ -18,6 +18,8 @@ xacro:
   chassis_mesh_scale: 1.0
   # This DAE's origin is on the bottom plane, chassis_link is at mid-height.
   chassis_mesh_offset_z: -0.0795
+  # Domain 21: the CAD front points along +Y. Align the visual with base_link +X.
+  chassis_mesh_yaw: -1.5707963267948966
   wheel_mass: 0.3
   wheel_len: 0.040
   caster_wheel_mass: 0.1
@@ -41,7 +43,8 @@ xacro:
   imu_pos_z: 0.0
   imu_roll: 0.0
   imu_pitch: 0.0
-  imu_yaw: 0.0
+  # Domain 21 VMX mount: sensor +Y faces forward (+X body) and +Z faces up.
+  imu_yaw: -1.5707963267948966
 
 drive:
   wheel_layout: omni

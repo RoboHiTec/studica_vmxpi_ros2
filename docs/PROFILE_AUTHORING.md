@@ -198,6 +198,17 @@ For a mesh with a bottom-plane origin, set `xacro.chassis_mesh_offset_z` to
 minus half the body height in metres. This moves only the mesh visual. The
 default offset is zero for centred meshes.
 
+Use `xacro.chassis_mesh_yaw` to align the CAD front with the red +X axis.
+The angle is in radians about +Z, positive counterclockwise from above.
+It defaults to zero and only rotates the chassis mesh. Wheel joints, sensor
+frames, collision geometry and odometry keep their original orientation.
+
+The `studica_x_drive_hw` reference assumes the X-Drive 21 mounting. The mesh
+front and the IMU's +Y axis face robot +X, with IMU +Z up. Set the visual
+and IMU yaw independently to −π/2 radians for this mounting. IMU yaw belongs
+to the fixed IMU joint. Do not rotate the measurements a second time.
+Check other units individually. The simulation profile retains zero yaw.
+
 The `studica_stack_4wd` profile reuses the existing chassis, wheel, and sensor meshes.
 Its geometry, hardware mapping, and odometry calibration were confirmed during
 physical testing. Keep future Stack calibration changes in that profile.
